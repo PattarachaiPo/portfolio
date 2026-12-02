@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการทำเงินเดือน — ภาพรวม — คู่มือระบบเงินเดือน บ้านคลองค้าไม้</title>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#ffffff;--soft:#f5f7fa;--accent:#1d4ed8;--warn:#9a3412;--warnbg:#fff7ed;--ok:#166534;--okbg:#f0fdf4}
+@media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;--accent:#93c5fd;--warn:#fdba74;--warnbg:#2a1a0e;--ok:#86efac;--okbg:#0f2417}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{border-bottom:1px solid var(--line);background:var(--soft)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+header .wrap{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--accent);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.3;margin:.2em 0 .4em}
+h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.who{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.92rem;color:var(--muted)}
+ol.steps>li{margin:.35em 0}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:0 7px;font-size:.92em;white-space:nowrap}
+.menu{font-weight:600}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+nav.pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+nav.pager a{color:var(--accent);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
+.flow b{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
+<main class="wrap">
+<h1>คู่มือการทำเงินเดือน — ภาพรวม</h1>
+
+
+<p>คู่มือนี้อธิบายการทำเงินเดือน <b>หนึ่งรอบ</b> ตั้งแต่สร้างรอบจนพนักงานเห็นสลิป ทีละขั้น ทีละบทบาท</p>
+<div class="warn"><b>ค่าในระบบตอนนี้เป็นค่าตัวอย่าง (MOCK)</b> — ยอดเงินยังไม่ใช่ยอดจริง ห้ามใช้จ่ายเงินจริง
+ในฐานข้อมูลสาธิตทุกหน้าจะมีป้าย “ฐานข้อมูลสาธิต — ค่าตัวอย่าง ไม่ใช่ค่าจริง ห้ามใช้จ่ายเงินจริง”</div>
+<h2>ลำดับการทำงาน</h2>
+<div class="flow"><span>สร้างรอบ + เตรียมข้อมูล</span><b>→</b><span>คำนวณ + ส่งอนุมัติ</span><b>→</b><span>อนุมัติขั้น 1</span><b>→</b><span>อนุมัติขั้น 2</span><b>→</b><span>บันทึกการจ่าย</span><b>→</b><span>ยืนยันการจ่าย</span><b>→</b><span>ปิดงวด</span><b>→</b><span>พนักงานดูสลิป</span></div>
+<table>
+<tr><th>ขั้น</th><th>ใครทำ</th><th>เมนู</th><th>user เดโม</th></tr>
+<tr><td><a href="01-login.html">1. เข้าสู่ระบบ</a></td><td>ทุกคน</td><td>หน้าเข้าสู่ระบบ</td><td>ทุก user</td></tr>
+<tr><td><a href="02-prepare.html">2. สร้างรอบ + เตรียมข้อมูล</a></td><td>เจ้าหน้าที่เงินเดือน คนที่ 1</td><td>เงินเดือน → เตรียมข้อมูลเงินเดือน</td><td>demo.payroll</td></tr>
+<tr><td><a href="03-calculate.html">3. คำนวณ + ส่งอนุมัติ</a></td><td>เจ้าหน้าที่เงินเดือน คนที่ 2</td><td>เงินเดือน → เตรียมข้อมูลเงินเดือน / ตรวจสอบเงินเดือน</td><td>demo.payroll2</td></tr>
+<tr><td><a href="04-approve-l1.html">4. อนุมัติขั้นที่ 1</a></td><td>ผู้จัดการฝ่ายบุคคล</td><td>ทีม → งานรออนุมัติ</td><td>demo.hrmanager</td></tr>
+<tr><td><a href="05-approve-l2.html">5. อนุมัติขั้นที่ 2</a></td><td>เจ้าของกิจการ</td><td>ทีม → งานรออนุมัติ</td><td>demo.owner</td></tr>
+<tr><td><a href="06-record-payment.html">6. บันทึกการจ่าย</a></td><td>เจ้าหน้าที่เงินเดือน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.payroll</td></tr>
+<tr><td><a href="07-verify-payment.html">7. ยืนยันการจ่าย</a></td><td>ผู้จัดการการเงิน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.financemgr</td></tr>
+<tr><td><a href="08-close.html">8. ปิดงวด</a></td><td>เจ้าหน้าที่บุคคล/เงินเดือน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.hrpayroll</td></tr>
+<tr><td><a href="09-payslip.html">9. ดูสลิป</a></td><td>พนักงาน</td><td>ของฉัน → สลิปเงินเดือนของฉัน</td><td>demo.employee</td></tr>
+<tr><td><a href="10-faq.html">10. รายงาน / ปัญหาที่พบบ่อย</a></td><td>ทุกคน</td><td>เงินเดือน → รายงาน</td><td>—</td></tr>
+</table>
+<h2>ทำไมต้องใช้หลายคน</h2>
+<p>ระบบบังคับ <b>แบ่งหน้าที่</b>: คนที่ส่งขออนุมัติ อนุมัติรายการของตัวเองไม่ได้ และผู้อนุมัติแต่ละขั้นต้องเป็นคนละคน
+ดังนั้น user ที่ถือหลายบทบาท (เช่น uiadmin) เปิดดูได้ทุกหน้า แต่ทำครบรอบคนเดียวไม่ได้ — ให้ใช้ user แยกตามบทบาท</p>
+<h2>เมนูด้านซ้าย</h2>
+<p>เมนูแบ่งเป็น 6 กลุ่ม: <b>ของฉัน · ทีม · บุคคล · เงินเดือน · ตั้งค่า · ผู้ดูแลระบบ</b> กดหัวกลุ่มเพื่อเปิด/พับ แต่ละคนเห็นเฉพาะเมนูที่มีสิทธิ์</p>
+
+<nav class="pager"><span></span><a href="01-login.html">1. เข้าสู่ระบบและตั้งรหัสผ่าน →</a></nav>
+</main>
+<footer><div class="wrap">ฉบับ 2026-12-03 · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+</body>
+</html>
