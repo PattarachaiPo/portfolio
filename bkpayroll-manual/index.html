@@ -56,8 +56,17 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <tr><td><a href="07-verify-payment.html">7. ยืนยันการจ่าย</a></td><td>ผู้จัดการการเงิน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.financemgr</td></tr>
 <tr><td><a href="08-close.html">8. ปิดงวด</a></td><td>เจ้าหน้าที่บุคคล/เงินเดือน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.hrpayroll</td></tr>
 <tr><td><a href="09-payslip.html">9. ดูสลิป</a></td><td>พนักงาน</td><td>ของฉัน → สลิปเงินเดือนของฉัน</td><td>demo.employee</td></tr>
-<tr><td><a href="10-faq.html">10. รายงาน / ปัญหาที่พบบ่อย</a></td><td>ทุกคน</td><td>เงินเดือน → รายงาน</td><td>—</td></tr>
+<tr><td><a href="11-ot.html">10. ขอ OT</a></td><td>พนักงาน / หัวหน้างาน</td><td>ของฉัน → ขอทำงานล่วงเวลา · ทีม → งานรออนุมัติ</td><td>demo.employee / demo.supervisor</td></tr>
+<tr><td><a href="12-tax-relief.html">11. ค่าลดหย่อน ล.ย.01</a></td><td>เจ้าหน้าที่เงินเดือน / ผู้จัดการฝ่ายบุคคล</td><td>บุคคล → พนักงาน → ค่าลดหย่อน (ล.ย.01)</td><td>demo.payroll / demo.hrmanager</td></tr>
+<tr><td><a href="13-adjustments.html">12. ปรับปรุงงวดที่ปิดแล้ว</a></td><td>เจ้าหน้าที่บุคคล / เจ้าหน้าที่เงินเดือน</td><td>เงินเดือน → รายการปรับปรุงงวดก่อน</td><td>demo.hrofficer / demo.payroll</td></tr>
+<tr><td><a href="10-faq.html">13. รายงาน / ปัญหาที่พบบ่อย</a></td><td>ทุกคน</td><td>เงินเดือน → รายงาน</td><td>—</td></tr>
 </table>
+<h2>ระบบที่ใช้</h2>
+<table><tr><th>ระบบ</th><th>URL</th><th>ใช้ทำอะไร</th></tr>
+<tr><td>สาธิต (demo)</td><td><code>http://localhost:8888/bkpayroll-demo</code></td><td>ลองใช้ด้วยข้อมูลสมมุติ — มีแถบ “ฐานข้อมูลสาธิต” ทุกหน้า</td></tr>
+<tr><td>ทดสอบรับมอบ (UAT)</td><td><code>http://localhost:8888/bkpayroll-uat</code></td><td>ทดสอบด้วยค่าจริงก่อนใช้งานจริง (T-077)</td></tr>
+<tr><td>ใช้งานจริง</td><td><code>http://localhost:8888/bkpayroll-prod</code></td><td>หลังเจ้าของเซ็นรับ UAT เท่านั้น</td></tr></table>
+<div class="warn"><b>ใช้งานได้จากเครื่อง Mac เครื่องนี้เท่านั้น</b> (localhost) — ทุกคนรวมถึงพนักงานที่ดูสลิปต้องใช้เครื่องนี้</div>
 <h2>ทำไมต้องใช้หลายคน</h2>
 <p>ระบบบังคับ <b>แบ่งหน้าที่</b>: คนที่ส่งขออนุมัติ อนุมัติรายการของตัวเองไม่ได้ และผู้อนุมัติแต่ละขั้นต้องเป็นคนละคน
 ดังนั้น user ที่ถือหลายบทบาท (เช่น uiadmin) เปิดดูได้ทุกหน้า แต่ทำครบรอบคนเดียวไม่ได้ — ให้ใช้ user แยกตามบทบาท</p>
@@ -66,6 +75,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 
 <nav class="pager"><span></span><a href="01-login.html">1. เข้าสู่ระบบและตั้งรหัสผ่าน →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-03 · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-03 (rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
 </body>
 </html>

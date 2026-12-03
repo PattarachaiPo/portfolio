@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. ค่าลดหย่อนภาษี (ล.ย.01) — คู่มือระบบเงินเดือน บ้านคลองค้าไม้</title>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#ffffff;--soft:#f5f7fa;--accent:#1d4ed8;--warn:#9a3412;--warnbg:#fff7ed;--ok:#166534;--okbg:#f0fdf4}
+@media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;--accent:#93c5fd;--warn:#fdba74;--warnbg:#2a1a0e;--ok:#86efac;--okbg:#0f2417}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{border-bottom:1px solid var(--line);background:var(--soft)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+header .wrap{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--accent);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.3;margin:.2em 0 .4em}
+h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.who{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.92rem;color:var(--muted)}
+ol.steps>li{margin:.35em 0}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:0 7px;font-size:.92em;white-space:nowrap}
+.menu{font-weight:600}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+nav.pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+nav.pager a{color:var(--accent);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
+.flow b{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
+<main class="wrap">
+<h1>11. ค่าลดหย่อนภาษี (ล.ย.01)</h1>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน → ผู้จัดการฝ่ายบุคคลอนุมัติ (เดโม: demo.payroll / demo.hrmanager)</span></p>
+
+<p>ใช้บันทึกค่าลดหย่อนตามแบบ <b>ล.ย.01</b> ที่พนักงานยื่น หลังเจ้าหน้าที่ <b>ตรวจเอกสารต้นฉบับ</b> แล้ว — ระบบเก็บเฉพาะประเภท จำนวนคน และยอดเงิน <b>ไม่เก็บชื่อ เลขบัตร เลขกรมธรรม์ หรือไฟล์</b></p>
+<ol class="steps">
+<li>เมนู <span class="menu">บุคคล</span> → <span class="menu">พนักงาน</span> → เปิดพนักงาน → <span class="menu">ค่าลดหย่อน (ล.ย.01)</span></li>
+<li>ส่วน <b>บันทึกฉบับใหม่ (หลังตรวจเอกสารต้นฉบับแล้ว)</b>: เลือก <b>ปีภาษี</b> กรอกรายการที่ยื่น (ถ้าไม่มีลดหย่อนให้บันทึกฉบับว่าง)</li>
+<li>ติ๊ก “ข้าพเจ้าตรวจเอกสารต้นฉบับ (ล.ย.01 และหลักฐาน) แล้ว” (และ “คู่สมรสไม่มีเงินได้” ถ้ามี)</li>
+<li>กด <span class="btn">ส่งให้ผู้จัดการฝ่ายบุคคลอนุมัติ</span> → ผู้จัดการฝ่ายบุคคลอนุมัติที่ <span class="menu">งานรออนุมัติ</span></li>
+</ol>
+<div class="warn">ห้ามบันทึกหรืออนุมัติ ล.ย.01 ของตัวเอง · ยอดลดหย่อนเห็นได้เฉพาะเจ้าหน้าที่เงินเดือนและผู้จัดการฝ่ายบุคคล — ไม่แสดงบนสลิป</div>
+<div class="note">ยื่นกลางปีได้ — ภาษีจะเกลี่ยในงวดที่เหลือของปี งวดที่ปิดแล้วไม่ถูกแก้ · วงเงินลดหย่อนแต่ละประเภทเป็นค่าตั้งค่าที่ต้องมีแหล่งอ้างอิงทางการและเจ้าของอนุมัติ</div>
+
+<nav class="pager"><a href="11-ot.html">← 10. ขอทำงานล่วงเวลา (OT)</a><a href="13-adjustments.html">12. ปรับปรุงยอดงวดที่ปิดแล้ว →</a></nav>
+</main>
+<footer><div class="wrap">ฉบับ 2026-12-03 (rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+</body>
+</html>
