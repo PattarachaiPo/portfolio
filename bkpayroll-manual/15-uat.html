@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. ทดสอบระบบ (UAT) — ข้อมูลตั้งต้นและกรณีทดสอบเปลี่ยนค่า — คู่มือระบบเงินเดือน บ้านคลองค้าไม้</title>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#ffffff;--soft:#f5f7fa;--accent:#1d4ed8;--warn:#9a3412;--warnbg:#fff7ed;--ok:#166534;--okbg:#f0fdf4}
+@media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;--accent:#93c5fd;--warn:#fdba74;--warnbg:#2a1a0e;--ok:#86efac;--okbg:#0f2417}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{border-bottom:1px solid var(--line);background:var(--soft)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+header .wrap{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--accent);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.3;margin:.2em 0 .4em}
+h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.who{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.92rem;color:var(--muted)}
+ol.steps>li{margin:.35em 0}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:0 7px;font-size:.92em;white-space:nowrap}
+.menu{font-weight:600}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+nav.pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+nav.pager a{color:var(--accent);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
+.flow b{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
+<main class="wrap">
+<h1>14. ทดสอบระบบ (UAT) — ข้อมูลตั้งต้นและกรณีทดสอบเปลี่ยนค่า</h1>
+<p><span class="who">ผู้ทำ: ผู้ทดสอบทุกบทบาท (user uat.*)</span></p>
+
+<p>หน้านี้สำหรับ <b>ผู้ทดสอบ</b> ที่จะลองใช้ระบบ UAT ก่อนใช้งานจริง: มีข้อมูลตั้งต้นให้แล้ว ผู้ทดสอบลอง <b>เปลี่ยนค่า</b> แล้วตรวจว่าผลตรงกับที่คาดไว้</p>
+<div class="warn"><b>UAT ไม่ใช่ระบบจริง</b> — พนักงานเป็นรายชื่อสมมติ (รหัส <code>UAT-</code>) ห้ามใส่ข้อมูลพนักงานจริง ห้ามใช้ยอดจ่ายเงินจริง · ใช้ได้เฉพาะบนเครื่องนี้ที่ <code>http://localhost:8888/bkpayroll-uat</code></div>
+<div class="note">หน้านี้เขียนตามแผนข้อมูลตั้งต้น T-092 (DEC-FND-090) — ผู้ดูแลจะแจ้งเมื่อระบบ UAT รุ่น uat2 พร้อม ถ้าชื่อ user หรือเมนูบนจอต่างจากหน้านี้ ให้ยึดตามจอและแจ้งผู้ดูแล</div>
+
+<h2>ขั้น 0 — ก่อนเริ่ม (ผู้ดูแล + เจ้าของ)</h2>
+<ol class="steps">
+<li>ผู้ดูแลติดตั้ง UAT รุ่น uat2 และรันตรวจความพร้อม (preflight) ผ่าน</li>
+<li>เจ้าของรันคำสั่งสร้างข้อมูลตั้งต้น <code>cli/uat/starter</code> ที่ Terminal ของตัวเอง — รหัสผ่านครั้งแรกของ user <code>uat.*</code> แสดงบนจอนั้นเท่านั้น แล้วแจกให้ผู้ทดสอบแต่ละคน</li>
+<li>เจ้าของ (<code>uat.owner</code>) อนุมัติค่าตั้งต้นที่รออยู่ — ดู <b>กรณี U01</b></li>
+</ol>
+
+<h2>ข้อมูลตั้งต้นที่มีให้</h2>
+<h3>ผู้ใช้ทดสอบ</h3>
+<table><tr><th>user</th><th>บทบาท</th><th>ใช้ทดสอบ</th></tr>
+<tr><td>uat.admin</td><td>ผู้ดูแลระบบ</td><td>ผู้ใช้ บทบาทและสิทธิ์ บันทึกกิจกรรม</td></tr>
+<tr><td>uat.hr</td><td>เจ้าหน้าที่บุคคล</td><td>พนักงาน ค่าตอบแทน ลงเวลา การลา ตรวจขาด/สาย</td></tr>
+<tr><td>uat.payroll</td><td>เจ้าหน้าที่เงินเดือน</td><td>เตรียมข้อมูล คำนวณ บันทึกการจ่าย ล.ย.01 ปรับปรุงงวด</td></tr>
+<tr><td>uat.approver</td><td>ผู้จัดการฝ่ายบุคคล</td><td>อนุมัติขั้นที่ 1 อนุมัติการเปลี่ยนเงินเดือน/การลา</td></tr>
+<tr><td>uat.finance</td><td>ผู้จัดการการเงิน</td><td>ยืนยันการจ่าย</td></tr>
+<tr><td>uat.owner</td><td>เจ้าของกิจการ</td><td>อนุมัติขั้นที่ 2 อนุมัติค่าพารามิเตอร์</td></tr>
+<tr><td>uat.emp1 / uat.emp2</td><td>พนักงาน (UAT-002 / UAT-004)</td><td>ลงเวลา ขอลา ขอ OT เบิกเงิน ดูสลิป</td></tr>
+</table>
+<p>เข้าระบบครั้งแรกแล้วระบบให้ตั้งรหัสผ่านใหม่ (ดู <a href="01-login.html">ขั้น 1</a>)</p>
+
+<h3>พนักงานสมมติ</h3>
+<table><tr><th>รหัส</th><th>ประเภท / เงินเดือนตั้งต้น</th><th>ไว้ทดสอบ</th></tr>
+<tr><td>UAT-001</td><td>รายเดือน 30,000</td><td>เงินเดือนเกินเพดานประกันสังคม (หักสูงสุด 875/เดือน)</td></tr>
+<tr><td>UAT-002</td><td>รายเดือน 15,000</td><td>กรณีปกติ · ขาดงาน · ขึ้นเงินเดือนกลางงวด</td></tr>
+<tr><td>UAT-003</td><td>รายเดือน 9,000</td><td>เงินเดือนน้อย ไม่เสียภาษี</td></tr>
+<tr><td>UAT-004</td><td>รายวัน 400</td><td>พนักงานรายวัน จ่ายเดือนละ 2 งวด</td></tr>
+<tr><td>UAT-005</td><td>รายเดือน 20,000 เริ่มงานกลางเดือน</td><td>คิดเงินตามวันที่เริ่มงาน</td></tr>
+<tr><td>UAT-006</td><td>รายเดือน 18,000 ทำงานเกิน 1 ปี</td><td>มีสิทธิ์ลาพักร้อน · เบิกเงินล่วงหน้าได้</td></tr>
+<tr><td>UAT-007</td><td>รายเดือน 12,000 ทำงานไม่ถึง 90 วัน</td><td>เบิกเงินล่วงหน้าไม่ได้ · ยังไม่มีสิทธิ์ลาพักร้อน</td></tr>
+<tr><td>UAT-008</td><td>รายวัน 350</td><td>พนักงานรายวันคนที่ 2</td></tr>
+</table>
+<div class="note">เงินเดือนข้างบนเป็น <b>ตัวเลขทดสอบของคนสมมติ</b> ไม่ใช่ค่าของบริษัท ผู้ทดสอบเปลี่ยนได้ผ่านการขอเปลี่ยนเงินเดือนตามปกติ (กรณี U04)</div>
+
+<h3>ค่าตั้งค่าที่รอเจ้าของอนุมัติ (ยังไม่ใช้งานจนกว่าจะอนุมัติ)</h3>
+<table><tr><th>เรื่อง</th><th>ค่าตั้งต้น (ตามคำตอบของเจ้าของ)</th><th>เมนู</th></tr>
+<tr><td>ตารางงาน</td><td>จันทร์–เสาร์ 08:00–17:00 พัก 12:00–13:00</td><td>ตั้งค่า → ตารางงานและกติกาการลงเวลา</td></tr>
+<tr><td>ปฏิทินเงินเดือน</td><td>ทั้งรายเดือนและรายวัน: งวด 1–15 จ่ายวันที่ 15 · งวด 16–สิ้นเดือน จ่ายสิ้นเดือน</td><td>ตั้งค่า → ตั้งค่าปฏิทินเงินเดือน</td></tr>
+<tr><td>วันหยุดปี 2570</td><td>19 วันตามที่เจ้าของเลือก (ต้องตรวจกับประกาศทางการก่อนอนุมัติ)</td><td>ตั้งค่า → ตั้งค่าปฏิทินเงินเดือน</td></tr>
+<tr><td>การลา</td><td>พักร้อน 6 วัน (หลังทำงานครบ 1 ปี ไม่ยกยอด) · ป่วย 30 วัน · กิจ 3 วัน · ไม่รับเงิน · ลาตามกฎหมาย · พักร้อน/กิจ ลาครึ่งวันได้</td><td>ตั้งค่า → นโยบายการลา</td></tr>
+<tr><td>เบิกเงินล่วงหน้า</td><td>ทำงานครบ 90 วัน · ไม่เกิน 50% ของเงินเดือนและไม่เกิน 10,000 · ค้างได้ครั้งละ 1 รายการ · หักคืนเต็มงวดถัดไป</td><td>ตั้งค่า → นโยบายเบิกเงินล่วงหน้า</td></tr>
+<tr><td>ประกันสังคม · ภาษี · ล.ย.01 · OT</td><td>ค่าตามกฎหมาย (5% ฐาน 1,650–17,500 · อัตราภาษีขั้นบันได · OT 1.5 เท่า ฯลฯ)</td><td>ตั้งค่า → พารามิเตอร์การคำนวณเงินเดือน</td></tr>
+<tr><td>เงินเพิ่มประจำ</td><td>ไม่มี</td><td>ตั้งค่า → พารามิเตอร์การคำนวณเงินเดือน</td></tr>
+</table>
+
+<h2>กรณีทดสอบ — ลองเปลี่ยนค่าแล้วดูผล</h2>
+<p>ทำตามลำดับ U01 ก่อน แล้วที่เหลือทำได้ตามสะดวก ตัวเลขที่คาดไว้คิดจากเงินเดือนตั้งต้น ถ้าเปลี่ยนเงินเดือนไปแล้ว ตัวเลขจะเปลี่ยนตาม</p>
+<table><tr><th>รหัส</th><th>ทดสอบอะไร</th><th>ทำอย่างไร (user)</th><th>ผลที่ควรเห็น</th></tr>
+<tr><td>U01</td><td>อนุมัติค่าตั้งต้น</td><td>uat.owner: เมนู <span class="menu">ตั้งค่า</span> แต่ละหน้า → ตรวจค่า → อนุมัติ</td><td>ค่าเปลี่ยนเป็น “ใช้งาน” · ป้าย “ค่าตัวอย่าง” ไม่ขึ้น · บันทึกกิจกรรมมีชื่อผู้อนุมัติ</td></tr>
+<tr><td>U02</td><td>เปลี่ยนค่าพารามิเตอร์ต้องมีคนอนุมัติ</td><td>uat.payroll เสนอแก้ค่า เช่น เพิ่มวันหยุด 1 วัน → ลองอนุมัติเอง → ให้ uat.owner อนุมัติ</td><td>อนุมัติรายการของตัวเองไม่ได้ · หลังเจ้าของอนุมัติ ค่าใหม่มีผลตั้งแต่วันที่ระบุ · งวดที่ปิดแล้วยอดไม่เปลี่ยน</td></tr>
+<tr><td>U03</td><td>เงินเดือนรายเดือน 2 งวด + ประกันสังคมรายเดือน</td><td>uat.payroll ทำเงินเดือนงวด 1–15 จนปิดงวด แล้วทำงวด 16–สิ้นเดือน (ขั้น 2–8) — ใช้เดือนที่มี 30 หรือ 31 วัน มาทำงานครบ</td><td>UAT-001: เงินเดือน 15,000 + 15,000 · ประกันสังคม 750 + 125 = 875<br>UAT-002: 7,500 + 7,500 · ประกันสังคม 375 + 375 = 750<br>UAT-003: 4,500 + 4,500 · ประกันสังคม 225 + 225 = 450<br>สลิปงวดหลังเขียน “เงินสมทบประกันสังคม (เดือน …)” พร้อมหมายเหตุยอดที่หักไปแล้ว</td></tr>
+<tr><td>U04</td><td>ขึ้นเงินเดือนกลางงวด</td><td>uat.hr ขอเปลี่ยน UAT-002 เป็น 18,000 มีผลวันที่ 10 → uat.approver อนุมัติ → คำนวณงวด 1–15</td><td>เงินเดือนงวดนั้น = 15,000÷30×9 + 18,000÷30×6 = <b>8,100.00</b> · สลิปมีหมายเหตุ “หลายอัตราในงวด” และไม่แสดงอัตราเงินเดือน</td></tr>
+<tr><td>U05</td><td>คิดงวดหลังต้องรอปิดงวดแรก</td><td>uat.payroll คำนวณงวด 16–สิ้นเดือน ก่อนปิดงวด 1–15</td><td>พนักงานรายเดือนถูกพักไว้ เหตุผล “งวดก่อนหน้าในเดือนยังไม่ปิด” ไม่มีการเดายอด</td></tr>
+<tr><td>U06</td><td>พนักงานรายวัน</td><td>uat.emp2 ลงเวลา หรือ uat.hr บันทึกเวลา UAT-004 แล้วคำนวณ</td><td>ค่าจ้าง = 400 × วันที่มาทำงาน · ประกันสังคมคิดรวมทั้งเดือน ไม่หักเกิน 875/เดือน</td></tr>
+<tr><td>U07</td><td>ขาดงาน</td><td>บันทึกให้ UAT-002 ไม่มาทำงาน 1 วัน → uat.hr <span class="menu">ตรวจรายการขาด/สาย</span> → ยืนยันขาด → คำนวณ</td><td>หัก 15,000÷30 = <b>500.00</b> · ถ้าไม่ยืนยันจะไม่หัก</td></tr>
+<tr><td>U08</td><td>ลาครึ่งวัน + ขาดอีกครึ่งวัน</td><td>uat.emp1 ขอลากิจครึ่งเช้า → uat.approver อนุมัติ → วันเดียวกันยืนยันขาด</td><td>หักแค่ครึ่งวัน <b>250.00</b> · หน้าตรวจขึ้น “ขาดครึ่งวัน (อีกครึ่งเป็นใบลา)”</td></tr>
+<tr><td>U09</td><td>สิทธิ์ลาพักร้อน</td><td>ขอลาพักร้อนให้ UAT-006 และ UAT-007</td><td>UAT-006 ลาได้ (เหลือ 6 วัน) · UAT-007 ยังไม่มีสิทธิ์ (ทำงานไม่ครบ 1 ปี)</td></tr>
+<tr><td>U10</td><td>เบิกเงินล่วงหน้า</td><td>uat.hr / พนักงานขอเบิกให้ UAT-006 10,000 และ UAT-007 1,000</td><td>UAT-006 เบิกได้สูงสุด <b>9,000</b> (50% ของ 18,000) · UAT-007 ไม่ได้ (ไม่ครบ 90 วัน) · งวดถัดไปหักคืนเต็มจำนวน</td></tr>
+<tr><td>U11</td><td>OT ต้องขอก่อน</td><td>uat.emp1 <span class="menu">ขอทำงานล่วงเวลา</span> ล่วงหน้า → หัวหน้าอนุมัติ → ลงเวลาทำจริง → คำนวณ (ดู <a href="11-ot.html">ขั้น 10</a>)</td><td>มีบรรทัด OT 1.5 เท่า ตามนาทีที่อนุมัติ · ขอย้อนหลังไม่ได้</td></tr>
+<tr><td>U12</td><td>วันจ่ายตรงวันหยุด</td><td>ดู <span class="menu">ปฏิทินงวดเงินเดือน</span> งวดที่วันจ่ายตรงวันอาทิตย์/วันหยุด</td><td>วันจ่ายไม่เลื่อน มีป้าย “วันจ่ายตรงวันหยุด”</td></tr>
+<tr><td>U13</td><td>ล.ย.01</td><td>uat.payroll บันทึกค่าลดหย่อนให้ UAT-001 → uat.approver อนุมัติ → คำนวณงวดถัดไป (ดู <a href="12-tax-relief.html">ขั้น 11</a>)</td><td>ภาษีที่หักลดลง · ยอดลดหย่อนไม่แสดงบนสลิป</td></tr>
+<tr><td>U14</td><td>ปรับปรุงงวดที่ปิดแล้ว</td><td>หลังปิดงวด แก้การลงเวลาของงวดนั้น → สร้างคำขอปรับปรุง (ดู <a href="13-adjustments.html">ขั้น 12</a>)</td><td>งวดเดิมไม่เปลี่ยน · งวดถัดไปมีบรรทัด “ปรับปรุงงวด …”</td></tr>
+<tr><td>U15</td><td>สิทธิ์การใช้งาน</td><td>uat.emp1 ลองเปิดหน้าเงินเดือนของคนอื่น · ผู้ส่งลองอนุมัติงานของตัวเอง</td><td>ถูกปฏิเสธทุกกรณี · บันทึกกิจกรรมเก็บไว้</td></tr>
+<tr><td>U16</td><td>พนักงานดูสลิป</td><td>uat.emp1 / uat.emp2 <span class="menu">สลิปเงินเดือนของฉัน</span></td><td>เห็นเฉพาะสลิปของตัวเอง ยอดตรงกับหน้าตรวจสอบเงินเดือน</td></tr>
+</table>
+<div class="note">ทุกบรรทัดในหน้า <span class="menu">ตรวจสอบเงินเดือน</span> กดดู <b>ที่มาของค่า</b> ได้ — ใช้ตรวจสูตรและค่าที่ระบบใช้</div>
+
+<h2>บันทึกผลการทดสอบ</h2>
+<table><tr><th>รหัส</th><th>ผู้ทดสอบ</th><th>วันที่</th><th>ผ่าน / ไม่ผ่าน</th><th>หมายเหตุ (ถ้าไม่ผ่าน: จอไหน ทำอะไร เห็นอะไร)</th></tr>
+<tr><td>U01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>U02–U16</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>เริ่มทดสอบใหม่</h2>
+<p>ข้อมูลตั้งต้นสร้างได้ครั้งเดียว ถ้าต้องการล้างแล้วเริ่มใหม่ ให้ผู้ดูแลกู้คืนฐานข้อมูล UAT จากไฟล์สำรอง (ทำทุกคืน 23:30)</p>
+<div class="warn">UAT ยังไม่ให้รันเงินเดือนจนกว่าจะติดตั้งรุ่น uat2 · ห้ามโอนเงินจริงจากยอดใน UAT</div>
+
+<nav class="pager"><a href="10-faq.html">← 13. รายงาน ปัญหาที่พบบ่อย และข้อควรระวัง</a><span></span></nav>
+</main>
+<footer><div class="wrap">ฉบับ 2026-12-04 (rev 3 — เพิ่มคู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+</body>
+</html>
