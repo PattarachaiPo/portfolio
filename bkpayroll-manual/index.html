@@ -44,14 +44,14 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <div class="warn"><b>ค่าในระบบตอนนี้เป็นค่าตัวอย่าง (MOCK)</b> — ยอดเงินยังไม่ใช่ยอดจริง ห้ามใช้จ่ายเงินจริง
 ในฐานข้อมูลสาธิตทุกหน้าจะมีป้าย “ฐานข้อมูลสาธิต — ค่าตัวอย่าง ไม่ใช่ค่าจริง ห้ามใช้จ่ายเงินจริง”</div>
 <h2>ลำดับการทำงาน</h2>
-<div class="flow"><span>สร้างรอบ + เตรียมข้อมูล</span><b>→</b><span>คำนวณ + ส่งอนุมัติ</span><b>→</b><span>อนุมัติขั้น 1</span><b>→</b><span>อนุมัติขั้น 2</span><b>→</b><span>บันทึกการจ่าย</span><b>→</b><span>ยืนยันการจ่าย</span><b>→</b><span>ปิดงวด</span><b>→</b><span>พนักงานดูสลิป</span></div>
+<div class="flow"><span>สร้างรอบ + เตรียมข้อมูล</span><b>→</b><span>คำนวณ + ส่งอนุมัติ</span><b>→</b><span>เจ้าของอนุมัติ (ขั้นเดียว)</span><b>→</b><span>บันทึกการจ่าย</span><b>→</b><span>ยืนยันการจ่าย</span><b>→</b><span>ปิดงวด</span><b>→</b><span>พนักงานดูสลิป</span></div>
 <table>
 <tr><th>ขั้น</th><th>ใครทำ</th><th>เมนู</th><th>user เดโม</th></tr>
 <tr><td><a href="01-login.html">1. เข้าสู่ระบบ</a></td><td>ทุกคน</td><td>หน้าเข้าสู่ระบบ</td><td>ทุก user</td></tr>
 <tr><td><a href="02-prepare.html">2. สร้างรอบ + เตรียมข้อมูล</a></td><td>เจ้าหน้าที่เงินเดือน คนที่ 1</td><td>เงินเดือน → เตรียมข้อมูลเงินเดือน</td><td>demo.payroll</td></tr>
 <tr><td><a href="03-calculate.html">3. คำนวณ + ส่งอนุมัติ</a></td><td>เจ้าหน้าที่เงินเดือน คนที่ 2</td><td>เงินเดือน → เตรียมข้อมูลเงินเดือน / ตรวจสอบเงินเดือน</td><td>demo.payroll2</td></tr>
-<tr><td><a href="04-approve-l1.html">4. อนุมัติขั้นที่ 1</a></td><td>ผู้จัดการฝ่ายบุคคล</td><td>ทีม → งานรออนุมัติ</td><td>demo.hrmanager</td></tr>
-<tr><td><a href="05-approve-l2.html">5. อนุมัติขั้นที่ 2</a></td><td>เจ้าของกิจการ</td><td>ทีม → งานรออนุมัติ</td><td>demo.owner</td></tr>
+<tr><td><a href="04-approve-l1.html">4. อนุมัติรอบเงินเดือน</a></td><td>เจ้าของกิจการ</td><td>ทีม → งานรออนุมัติ</td><td>demo.owner</td></tr>
+<tr><td><a href="05-approve-l2.html">5. อนุมัติขั้นเดียว / ใช้งาน 2 คน</a></td><td>ทุกคน</td><td>—</td><td>—</td></tr>
 <tr><td><a href="06-record-payment.html">6. บันทึกการจ่าย</a></td><td>เจ้าหน้าที่เงินเดือน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.payroll</td></tr>
 <tr><td><a href="07-verify-payment.html">7. ยืนยันการจ่าย</a></td><td>ผู้จัดการการเงิน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.financemgr</td></tr>
 <tr><td><a href="08-close.html">8. ปิดงวด</a></td><td>เจ้าหน้าที่บุคคล/เงินเดือน</td><td>เงินเดือน → บันทึกการจ่ายเงินเดือน</td><td>demo.hrpayroll</td></tr>
@@ -76,6 +76,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 
 <nav class="pager"><span></span><a href="01-login.html">1. เข้าสู่ระบบและตั้งรหัสผ่าน →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 5 — UAT รุ่น uat4: ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
 </body>
 </html>
