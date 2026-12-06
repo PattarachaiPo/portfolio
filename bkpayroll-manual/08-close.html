@@ -32,24 +32,26 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>8. ปิดงวด</h1>
-<p><span class="who">ผู้ทำ: เจ้าหน้าที่บุคคล/เงินเดือน (เดโม: demo.hrpayroll)</span></p>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่บุคคล/เงินเดือน (เดโม: demo.hrpayroll · UAT: uat.payroll — ผู้ปิดงวดต้องไม่ใช่ผู้ยืนยันการจ่าย)</span></p>
 
 <ol class="steps">
 <li>เมนู <span class="menu">เงินเดือน</span> → <span class="menu">บันทึกการจ่ายเงินเดือน</span> → เปิดรอบที่ยืนยันการจ่ายครบแล้ว</li>
 <li>กด <span class="btn">ปิดงวด</span> → สถานะ <b>CLOSED</b></li>
 </ol>
+<figure><img src="img/08-1-closed.png" alt="ปิดงวดแล้ว — สถานะ “ปิดงวดแล้ว” แก้ไขไม่ได้อีก" loading="lazy"><figcaption>ภาพ: ปิดงวดแล้ว — สถานะ “ปิดงวดแล้ว” แก้ไขไม่ได้อีก (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <div class="warn">หลังปิดงวดแก้ไขรอบนั้นไม่ได้ ถ้าพบข้อผิดพลาดหลังจ่าย ให้แก้เป็น <b>รายการปรับปรุงในงวดถัดไป</b> — ดู <a href="13-adjustments.html">ขั้น 12</a></div>
 <h2>ขอเปิดรอบใหม่ (ก่อนจ่ายเท่านั้น)</h2>
-<p>ใช้ได้กับรอบที่ <b>อนุมัติแล้วแต่ยังไม่จ่าย</b>: <span class="btn">ขอเปิดรอบเงินเดือนใหม่</span> → ผู้จัดการการเงินตรวจ → เจ้าของกิจการอนุมัติ → ระบบสร้างรอบใหม่ ส่วนรอบเดิมเก็บเป็นประวัติ ตัวเลขไม่เปลี่ยน</p>
+<p>ใช้ได้กับรอบที่ <b>อนุมัติแล้วแต่ยังไม่จ่าย</b>: ส่วน «ขอเปิดรอบเงินเดือนใหม่»: เลือก <b>เหตุผลหลัก</b> ใส่ <b>รายละเอียด</b> แล้วกด <span class="btn">ขอเปิดรอบใหม่</span> → เจ้าของกิจการ / กรรมการผู้จัดการอนุมัติ (ขั้นเดียว อนุมัติแทนไม่ได้) → ระบบสร้างรอบใหม่ ส่วนรอบเดิมเก็บเป็นประวัติ ตัวเลขไม่เปลี่ยน</p>
 
 <nav class="pager"><a href="07-verify-payment.html">← 7. ยืนยันการจ่าย</a><a href="09-payslip.html">9. พนักงานดูสลิปเงินเดือน →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

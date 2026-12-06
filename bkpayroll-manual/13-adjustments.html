@@ -32,27 +32,29 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>12. ปรับปรุงยอดงวดที่ปิดแล้ว</h1>
-<p><span class="who">ผู้ทำ: เจ้าหน้าที่บุคคล → เจ้าหน้าที่เงินเดือนตรวจ (เดโม: demo.hrofficer / demo.payroll)</span></p>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่บุคคล → เจ้าหน้าที่เงินเดือนตรวจ (เดโม: demo.hrofficer / demo.payroll · UAT: uat.hr / uat.payroll)</span></p>
 
 <p>ใช้เมื่อพบว่าข้อมูลการลงเวลา การลา หรือ OT ของงวดที่ <b>อนุมัติ/จ่าย/ปิดแล้ว</b> ผิด — ระบบไม่แก้งวดเดิม แต่จ่ายเพิ่มหรือหักคืนใน <b>งวดถัดไปที่ยังเปิดอยู่</b></p>
 <ol class="steps">
 <li>HR แก้ข้อมูลต้นทางที่หน้าจอเดิม (ลงเวลา / การลา / ตรวจรายการขาด-สาย)</li>
-<li>เมนู <span class="menu">เงินเดือน</span> → <span class="menu">รายการปรับปรุงงวดก่อน</span> — ส่วน <b>ข้อมูลงวดปิดแล้วที่เปลี่ยนแต่ยังไม่มีคำขอปรับปรุง</b> จะแสดงรายการที่ต้องทำ (ปกติ 6 งวดล่าสุด · กด <span class="btn">ดูทั้งหมด</span> เพื่อดูทุกงวด)</li>
+<li>เมนู <span class="menu">เงินเดือน</span> → <span class="menu">รายการปรับปรุงงวดก่อน</span> — ส่วน <b>ข้อมูลงวดปิดแล้วที่เปลี่ยนแต่ยังไม่มีคำขอปรับปรุง</b> จะแสดงรายการที่ต้องทำ (หน้าจอแสดง “ตรวจ 6 งวดล่าสุด — ดูทั้งหมด” · กดลิงก์ <b>ดูทั้งหมด</b> เพื่อดูทุกงวด)</li>
 <li>กด <span class="btn">สร้างคำขอ</span> → ตรวจ <b>ข้อมูลที่เปลี่ยนจากที่จ่ายไปแล้ว (อ่านอย่างเดียว)</b> → เลือก <b>ประเภทเหตุผล</b> + ใส่เหตุผล → <span class="btn">ส่งให้เจ้าหน้าที่เงินเดือนตรวจสอบ</span></li>
 <li>เจ้าหน้าที่เงินเดือนอนุมัติที่ <span class="menu">งานรออนุมัติ</span> → ระบบคำนวณส่วนต่างและเก็บไว้</li>
 <li>ตอนเตรียมข้อมูลงวดถัดไป ยอดจะขึ้นเป็นบรรทัด <b>“ปรับปรุงงวด &lt;เดือน ปี&gt;”</b> บนสลิป</li>
 </ol>
+<figure><img src="img/13-1-adjustments.png" alt="รายการปรับปรุงงวดก่อน: ข้อมูลงวดปิดแล้วที่เปลี่ยน และคำขอปรับปรุง" loading="lazy"><figcaption>ภาพ: รายการปรับปรุงงวดก่อน: ข้อมูลงวดปิดแล้วที่เปลี่ยน และคำขอปรับปรุง (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <div class="note">ภาษีของยอดปรับปรุงคิด <b>ครั้งเดียวในงวดที่จ่าย</b> · ถ้าทำให้เงินได้สุทธิติดลบ ระบบพักพนักงานคนนั้น · ใช้ได้ครั้งเดียว ไม่ซ้ำ</div>
 <div class="warn">Release 1 ยังไม่รองรับ: ปรับเงินเดือนย้อนหลัง (OQ-044) และเรียกคืนกรณีขาด/สายที่เพิ่งพบหลังปิดงวด (OQ-045)</div>
 
 <nav class="pager"><a href="12-tax-relief.html">← 11. ค่าลดหย่อนภาษี (ล.ย.01)</a><a href="10-faq.html">13. รายงาน ปัญหาที่พบบ่อย และข้อควรระวัง →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

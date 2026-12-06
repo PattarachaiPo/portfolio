@@ -32,6 +32,7 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
@@ -41,16 +42,18 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <p><span class="who">ผู้ทำ: ทุกคน</span></p>
 
 <ol class="steps">
-<li>เปิด <code>http://localhost:8888/bkpayroll</code> (เครื่องที่ติดตั้งระบบ)</li>
+<li>เปิดระบบที่ใช้ (เดโม <code>http://localhost:8888/bkpayroll-demo</code> · UAT <code>http://localhost:8888/bkpayroll-uat</code>) — เข้าใช้ได้เฉพาะจากเครื่องที่ติดตั้งระบบ</li>
 <li>ใส่ <b>ชื่อผู้ใช้</b> และ <b>รหัสผ่าน</b> แล้วกด <span class="btn">เข้าสู่ระบบ</span></li>
 <li><b>เข้าครั้งแรก</b> ระบบจะพาไปหน้าเปลี่ยนรหัสผ่านทันที: ใส่รหัสผ่านปัจจุบัน (รหัสครั้งแรกที่ได้รับ) → รหัสผ่านใหม่ → ยืนยันรหัสผ่านใหม่ → กด <span class="btn">บันทึกรหัสผ่าน</span></li>
 <li>เปลี่ยนรหัสภายหลังได้ที่ เมนูมุมขวาบน → <span class="menu">เปลี่ยนรหัสผ่าน</span> (ระบบจะออกจากระบบทุกเครื่องที่เคยเข้าไว้)</li>
 </ol>
+<figure><img src="img/01-1-login.png" alt="หน้าเข้าสู่ระบบ" loading="lazy"><figcaption>ภาพ: หน้าเข้าสู่ระบบ (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
+<figure><img src="img/01-2-change-password.png" alt="เข้าครั้งแรก ระบบให้ตั้งรหัสผ่านใหม่" loading="lazy"><figcaption>ภาพ: เข้าครั้งแรก ระบบให้ตั้งรหัสผ่านใหม่ (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <div class="note">ใส่รหัสผิด 5 ครั้ง บัญชีถูกล็อกชั่วคราว 15 นาที · ใช้เครื่องร่วมกับคนอื่นให้กด <b>ออกจากระบบ</b> ทุกครั้ง</div>
-<div class="warn">รหัสครั้งแรกใช้ได้ครั้งเดียว — หลังตั้งรหัสใหม่แล้วจำรหัสใหม่ไว้ (ขั้นที่ 6 ใช้ demo.payroll อีกครั้ง)</div>
+<div class="warn">รหัสครั้งแรกใช้ได้ครั้งเดียว — หลังตั้งรหัสใหม่แล้วจำรหัสใหม่ไว้ (ขั้นที่ 6 ใช้ demo.payroll / uat.payroll อีกครั้ง)</div>
 
 <nav class="pager"><a href="index.html">← คู่มือการทำเงินเดือน — ภาพรวม</a><a href="02-prepare.html">2. สร้างรอบและเตรียมข้อมูล →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

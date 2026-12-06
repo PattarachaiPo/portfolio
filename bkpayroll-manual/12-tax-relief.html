@@ -32,13 +32,14 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>11. ค่าลดหย่อนภาษี (ล.ย.01)</h1>
-<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน → ผู้จัดการฝ่ายบุคคลอนุมัติ (เดโม: demo.payroll / demo.hrmanager)</span></p>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน → ผู้จัดการฝ่ายบุคคลอนุมัติ (เดโม: demo.payroll / demo.hrmanager · UAT: uat.payroll / uat.approver)</span></p>
 
 <p>ใช้บันทึกค่าลดหย่อนตามแบบ <b>ล.ย.01</b> ที่พนักงานยื่น หลังเจ้าหน้าที่ <b>ตรวจเอกสารต้นฉบับ</b> แล้ว — ระบบเก็บเฉพาะประเภท จำนวนคน และยอดเงิน <b>ไม่เก็บชื่อ เลขบัตร เลขกรมธรรม์ หรือไฟล์</b></p>
 <ol class="steps">
@@ -47,11 +48,12 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <li>ติ๊ก “ข้าพเจ้าตรวจเอกสารต้นฉบับ (ล.ย.01 และหลักฐาน) แล้ว” (และ “คู่สมรสไม่มีเงินได้” ถ้ามี)</li>
 <li>กด <span class="btn">ส่งให้ผู้จัดการฝ่ายบุคคลอนุมัติ</span> → ผู้จัดการฝ่ายบุคคลอนุมัติที่ <span class="menu">งานรออนุมัติ</span></li>
 </ol>
+<figure><img src="img/12-1-tax-relief.png" alt="ค่าลดหย่อน (ล.ย.01) ของพนักงาน: ฉบับที่บันทึกไว้ และ “บันทึกฉบับใหม่ (หลังตรวจเอกสารต้นฉบับแล้ว)”" loading="lazy"><figcaption>ภาพ: ค่าลดหย่อน (ล.ย.01) ของพนักงาน: ฉบับที่บันทึกไว้ และ “บันทึกฉบับใหม่ (หลังตรวจเอกสารต้นฉบับแล้ว)” (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <div class="warn">ห้ามบันทึกหรืออนุมัติ ล.ย.01 ของตัวเอง · ยอดลดหย่อนเห็นได้เฉพาะเจ้าหน้าที่เงินเดือนและผู้จัดการฝ่ายบุคคล — ไม่แสดงบนสลิป</div>
 <div class="note">ยื่นกลางปีได้ — ภาษีจะเกลี่ยในงวดที่เหลือของปี งวดที่ปิดแล้วไม่ถูกแก้ · วงเงินลดหย่อนแต่ละประเภทเป็นค่าตั้งค่าที่ต้องมีแหล่งอ้างอิงทางการและเจ้าของอนุมัติ</div>
 
 <nav class="pager"><a href="11-ot.html">← 10. ขอทำงานล่วงเวลา (OT)</a><a href="13-adjustments.html">12. ปรับปรุงยอดงวดที่ปิดแล้ว →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

@@ -32,13 +32,14 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>10. ขอทำงานล่วงเวลา (OT)</h1>
-<p><span class="who">ผู้ทำ: พนักงาน → หัวหน้างานอนุมัติ (เดโม: demo.employee / demo.supervisor)</span></p>
+<p><span class="who">ผู้ทำ: พนักงาน → หัวหน้างานอนุมัติ (เดโม: demo.employee / demo.supervisor · UAT: uat.emp1 / uat.approver)</span></p>
 
 <div class="warn"><b>ต้องขอและได้รับอนุมัติก่อนเริ่มทำงาน</b> — เวลาที่ทำเกินโดยไม่ได้ขออนุมัติจะไม่ได้รับเงิน (แสดงให้ HR ดูเป็นข้อมูลเท่านั้น)</div>
 <h2>พนักงาน: ขอ OT</h2>
@@ -47,6 +48,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <li>ใส่ <b>วันที่</b> ช่วงเวลา <b>เริ่ม</b>–<b>สิ้นสุด</b> และ <b>เหตุผล</b> แล้วกด <span class="btn">ส่งคำขอ</span></li>
 <li>ดูสถานะใน <b>คำขอของฉัน</b> — ยกเลิกได้ด้วย <span class="btn">ยกเลิก</span> ขณะยังรออนุมัติ</li>
 </ol>
+<figure><img src="img/11-1-ot.png" alt="หน้าขอทำงานล่วงเวลา: วันที่ เริ่ม สิ้นสุด เหตุผล และ “คำขอของฉัน”" loading="lazy"><figcaption>ภาพ: หน้าขอทำงานล่วงเวลา: วันที่ เริ่ม สิ้นสุด เหตุผล และ “คำขอของฉัน” (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <h2>หัวหน้างาน: อนุมัติ</h2>
 <ol class="steps">
 <li>เมนู <span class="menu">ทีม</span> → <span class="menu">งานรออนุมัติ</span> → เปิดคำขอ OT</li>
@@ -60,6 +62,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 
 <nav class="pager"><a href="09-payslip.html">← 9. พนักงานดูสลิปเงินเดือน</a><a href="12-tax-relief.html">11. ค่าลดหย่อนภาษี (ล.ย.01) →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

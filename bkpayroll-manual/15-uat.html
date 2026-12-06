@@ -32,21 +32,22 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>14. ทดสอบระบบ (UAT) — ข้อมูลตั้งต้นและกรณีทดสอบเปลี่ยนค่า</h1>
-<p><span class="who">ผู้ทำ: ผู้ทดสอบทุกบทบาท (user uat.*)</span></p>
+<p><span class="who">ผู้ทำ: ผู้ทดสอบทุกบทบาท (UAT: uat.* · เดโมไม่ใช้หน้านี้)</span></p>
 
 <p>หน้านี้สำหรับ <b>ผู้ทดสอบ</b> ที่จะลองใช้ระบบ UAT ก่อนใช้งานจริง: มีข้อมูลตั้งต้นให้แล้ว ผู้ทดสอบลอง <b>เปลี่ยนค่า</b> แล้วตรวจว่าผลตรงกับที่คาดไว้</p>
-<div class="warn"><b>UAT ไม่ใช่ระบบจริง</b> — พนักงานเป็นรายชื่อสมมติ (รหัส <code>UAT-</code>) ห้ามใส่ข้อมูลพนักงานจริง ห้ามใช้ยอดจ่ายเงินจริง · ใช้ได้เฉพาะบนเครื่องนี้ที่ <code>http://localhost:8888/bkpayroll-uat</code></div>
-<div class="note">หน้านี้เขียนตามแผนข้อมูลตั้งต้น T-092 (DEC-FND-090) — ระบบ UAT ปัจจุบันคือรุ่น uat5 ถ้าชื่อ user หรือเมนูบนจอต่างจากหน้านี้ ให้ยึดตามจอและแจ้งผู้ดูแล</div>
+<div class="warn"><b>UAT ไม่ใช่ระบบจริง</b> — พนักงานเป็นรายชื่อสมมติ (รหัส <code>UAT-</code>) ห้ามใส่ข้อมูลพนักงานจริง ห้ามใช้ยอดจ่ายเงินจริง · เข้าใช้ได้เฉพาะจากเครื่องที่ติดตั้งระบบ ที่ <code>http://localhost:8888/bkpayroll-uat</code></div>
+<div class="note">หน้านี้เขียนตามแผนข้อมูลตั้งต้น T-092 (DEC-FND-090) — ระบบ UAT ปัจจุบันคือรุ่น uat6 ถ้าชื่อ user หรือเมนูบนจอต่างจากหน้านี้ ให้ยึดตามจอและแจ้งผู้ดูแล</div>
 
 <h2>ขั้น 0 — ก่อนเริ่ม (ผู้ดูแล + เจ้าของ)</h2>
 <ol class="steps">
-<li>ผู้ดูแลติดตั้ง UAT (ปัจจุบันรุ่น uat5) และรันตรวจความพร้อม (preflight) ผ่าน — <b>ทำแล้ว 4 ธ.ค. 2026</b></li>
+<li>ผู้ดูแลติดตั้ง UAT (ปัจจุบันรุ่น uat6) และรันตรวจความพร้อม (preflight) ผ่าน</li>
 <li>เจ้าของรันคำสั่งสร้างข้อมูลตั้งต้น <code>cli/uat/starter</code> ที่ Terminal ของตัวเอง — รหัสผ่านครั้งแรกของ user <code>uat.*</code> แสดงบนจอนั้นเท่านั้น แล้วแจกให้ผู้ทดสอบแต่ละคน</li>
 <li>เจ้าของ (<code>uat.owner</code>) อนุมัติค่าตั้งต้นที่รออยู่ — ดู <b>กรณี U01</b></li>
 </ol>
@@ -74,6 +75,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <tr><td>UAT-006</td><td>รายเดือน 18,000 ทำงานเกิน 1 ปี</td><td>มีสิทธิ์ลาพักร้อน · เบิกเงินล่วงหน้าได้</td></tr>
 <tr><td>UAT-007</td><td>รายเดือน 12,000 ทำงานไม่ถึง 90 วัน</td><td>เบิกเงินล่วงหน้าไม่ได้ · ยังไม่มีสิทธิ์ลาพักร้อน</td></tr>
 <tr><td>UAT-008</td><td>รายวัน 350</td><td>พนักงานรายวันคนที่ 2</td></tr>
+<tr><td>UAT-009</td><td>รายเดือน 25,000 (หัวหน้างาน ทดสอบ)</td><td>หัวหน้างานของ UAT-001…008 — ผูกกับ uat.approver</td></tr>
 </table>
 <div class="note">เงินเดือนข้างบนเป็น <b>ตัวเลขทดสอบของคนสมมติ</b> ไม่ใช่ค่าของบริษัท ผู้ทดสอบเปลี่ยนได้ผ่านการขอเปลี่ยนเงินเดือนตามปกติ (กรณี U04)</div>
 
@@ -89,6 +91,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 </table>
 
 <h2>กรณีทดสอบ — ลองเปลี่ยนค่าแล้วดูผล</h2>
+<div class="note"><b>ไฟล์กรณีทดสอบฉบับเต็ม</b> (118 กรณี แยกชีตตามโมดูล มีช่องบันทึกผล ผ่าน / ไม่ผ่าน / ข้าม / บล็อก): <a href="UAT-TEST-CASES.xlsx">docs/uat/UAT-TEST-CASES.xlsx</a> — ตารางด้านล่างเป็นกรณีหลักสำหรับเริ่มต้น</div>
 <p>ทำตามลำดับ U01 ก่อน แล้วที่เหลือทำได้ตามสะดวก ตัวเลขที่คาดไว้คิดจากเงินเดือนตั้งต้น ถ้าเปลี่ยนเงินเดือนไปแล้ว ตัวเลขจะเปลี่ยนตาม</p>
 <table><tr><th>รหัส</th><th>ทดสอบอะไร</th><th>ทำอย่างไร (user)</th><th>ผลที่ควรเห็น</th></tr>
 <tr><td>U01</td><td>อนุมัติค่าตั้งต้น</td><td>uat.owner: เมนู <span class="menu">ตั้งค่า</span> แต่ละหน้า → ตรวจค่า → อนุมัติ</td><td>ค่าเปลี่ยนเป็น “ใช้งาน” · ป้าย “ค่าตัวอย่าง” ไม่ขึ้น · บันทึกกิจกรรมมีชื่อผู้อนุมัติ</td></tr>
@@ -135,6 +138,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 
 <nav class="pager"><a href="10-faq.html">← 13. รายงาน ปัญหาที่พบบ่อย และข้อควรระวัง</a><span></span></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

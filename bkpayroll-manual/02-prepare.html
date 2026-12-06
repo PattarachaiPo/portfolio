@@ -32,13 +32,14 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>2. สร้างรอบและเตรียมข้อมูล</h1>
-<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน คนที่ 1 (เดโม: demo.payroll)</span></p>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน คนที่ 1 (เดโม: demo.payroll · UAT: uat.payroll)</span></p>
 
 <ol class="steps">
 <li>เมนู <span class="menu">เงินเดือน</span> → <span class="menu">เตรียมข้อมูลเงินเดือน</span></li>
@@ -48,6 +49,8 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <li>กด <span class="btn">เตรียมข้อมูล</span> — ระบบดึงพนักงาน เงินเดือน การลงเวลา การลา และเงินเบิกของงวดนั้นมาเก็บไว้ (กดซ้ำได้ ไม่สร้างข้อมูลซ้ำ)</li>
 <li>ดูผล: จำนวนพนักงานที่พร้อม / ถูกพักไว้ และรายการที่ต้องแก้ไข (ถ้ามี)</li>
 </ol>
+<figure><img src="img/02-1-periods.png" alt="หน้าเตรียมข้อมูลเงินเดือน: รายการงวด ประเภทการจ่าย และปุ่ม “สร้างร่างรอบเงินเดือน” (สังเกตป้าย “วันจ่ายตรงเสาร์-อาทิตย์”)" loading="lazy"><figcaption>ภาพ: หน้าเตรียมข้อมูลเงินเดือน: รายการงวด ประเภทการจ่าย และปุ่ม “สร้างร่างรอบเงินเดือน” (สังเกตป้าย “วันจ่ายตรงเสาร์-อาทิตย์”) (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
+<figure><img src="img/02-2-prepared.png" alt="หลังกด “เตรียมข้อมูล”: พร้อม · พักไว้ · ไม่อยู่ในรอบนี้ · รายการที่ต้องแก้ไข" loading="lazy"><figcaption>ภาพ: หลังกด “เตรียมข้อมูล”: พร้อม · พักไว้ · ไม่อยู่ในรอบนี้ · รายการที่ต้องแก้ไข (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <div class="ok"><b>ผลที่ถูกต้อง:</b> ไม่มีรายการ “คำนวณไม่ได้” และไม่มีพนักงานถูกพักไว้ (เดโมพักไว้ 0 คน)</div>
 <div class="warn"><b>ระวังเลือกงวดผิดปี:</b> ระบบสร้างงวดล่วงหน้า 1 ปี งวดที่ชื่อเดือนเหมือนกันอาจเป็นปีถัดไป ให้ดูวันที่ของงวดทุกครั้ง
 ถ้าสร้างรอบผิดงวด ระบบจะแจ้งเหตุที่เตรียมไม่ได้ (เช่น ยังไม่มีปฏิทินวันหยุดของปีนั้น) — รอบที่เป็นร่างไม่มีผลต่อเงิน<br>
@@ -56,13 +59,13 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <h2>ถ้าเตรียมข้อมูลไม่ผ่าน</h2>
 <table><tr><th>ข้อความ</th><th>ทำอย่างไร</th></tr>
 <tr><td>มีการลงเวลารอตรวจสอบ</td><td>ฝ่ายบุคคลตรวจรายการขาด/สายก่อน (บุคคล → ตรวจรายการขาด/สาย) แล้วกดเตรียมข้อมูลใหม่</td></tr>
-<tr><td>ข้อมูลยังไม่ครบงวด</td><td>เตรียมก่อนสิ้นงวดได้เพื่อดูตัวอย่าง แต่ต้องเตรียมใหม่หลังสิ้นงวดก่อนอนุมัติ · งวดที่ <b>จ่ายวันตัดรอบ</b> (เช่น งวด 1–15 จ่ายวันที่ 15) เตรียมในวันนั้นได้ — รายการที่บันทึกหลังเตรียมจะเข้างวดถัดไปเป็นรายการปรับปรุง</td></tr>
+<tr><td>ข้อมูลยังไม่ครบงวด</td><td>เตรียมก่อนสิ้นงวดได้เพื่อดูตัวอย่าง แต่ต้องเตรียมใหม่หลังสิ้นงวดก่อนอนุมัติ · งวดที่ <b>จ่ายวันตัดรอบ</b> (เช่น งวด 1–15 จ่ายวันที่ 15) เตรียมในวันนั้นได้ — หน้ารอบแสดง “วันจ่าย = วันตัดรอบ: รายการของวันจ่ายที่บันทึกหลังเตรียมข้อมูล จะเข้าเป็นรายการปรับปรุงงวดถัดไป” (CR-2026-014)</td></tr>
 <tr><td>ไม่มีปฏิทินวันหยุด / ตารางงาน</td><td>ผู้ตั้งค่าเพิ่มและอนุมัติค่าที่ขาดก่อน แล้วเตรียมใหม่</td></tr>
 <tr><td>ค่าตั้งค่าเปลี่ยนหลังเตรียมข้อมูล (CONFIGURATION_CHANGED)</td><td>ระบบบอกว่าค่าไหนเปลี่ยน — กด “เตรียมข้อมูล” ใหม่เพื่อใช้ค่าล่าสุด</td></tr>
 </table>
 
 <nav class="pager"><a href="01-login.html">← 1. เข้าสู่ระบบและตั้งรหัสผ่าน</a><a href="03-calculate.html">3. คำนวณ ตรวจยอด และส่งขออนุมัติ →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

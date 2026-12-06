@@ -32,15 +32,16 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>3. คำนวณ ตรวจยอด และส่งขออนุมัติ</h1>
-<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน คนที่ 2 (เดโม: demo.payroll2)</span></p>
+<p><span class="who">ผู้ทำ: เจ้าหน้าที่เงินเดือน คนที่ 2 (เดโม: demo.payroll2 · UAT: uat.payroll)</span></p>
 
-<p>ผู้เตรียมข้อมูล (ขั้น 2) และผู้คำนวณเป็นคนเดียวกันได้ — ผู้ตรวจทานคือ <b>ผู้อนุมัติในขั้น 4</b> ซึ่งต้องไม่ใช่ผู้ส่งขออนุมัติ</p>
+<p>ผู้เตรียมข้อมูลและผู้คำนวณเป็นคนเดียวกันได้ — ผู้ตรวจทานคือผู้อนุมัติขั้น 4 ซึ่งต้องไม่ใช่ผู้ส่งขออนุมัติ</p>
 <ol class="steps">
 <li>เมนู <span class="menu">เงินเดือน</span> → <span class="menu">เตรียมข้อมูลเงินเดือน</span> → เปิดรอบที่สร้างไว้</li>
 <li>กด <span class="btn">คำนวณ (ค่าตัวอย่าง)</span> — ระบบคำนวณทุกคนที่พร้อม</li>
@@ -49,6 +50,9 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <li>กลับมาหน้ารอบ ถ้ามีคำเตือน อ่านให้ครบแล้วกด <span class="btn">ตรวจคำเตือนแล้ว</span></li>
 <li>กด <span class="btn">ส่งขออนุมัติ</span> → สถานะเปลี่ยนเป็นรออนุมัติ</li>
 </ol>
+<figure><img src="img/03-1-calculated.png" alt="หลังกด “คำนวณ (ค่าตัวอย่าง)” — คำเตือนรายคนอยู่ในคอลัมน์ “ต้องแก้ไข” และปุ่มส่งขออนุมัติอยู่ท้ายหน้า" loading="lazy"><figcaption>ภาพ: หลังกด “คำนวณ (ค่าตัวอย่าง)” — คำเตือนรายคนอยู่ในคอลัมน์ “ต้องแก้ไข” และปุ่มส่งขออนุมัติอยู่ท้ายหน้า (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
+<figure><img src="img/03-2-preview.png" alt="หน้าตรวจสอบเงินเดือน: ยอดรวมของรอบและรายคน" loading="lazy"><figcaption>ภาพ: หน้าตรวจสอบเงินเดือน: ยอดรวมของรอบและรายคน (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
+<figure><img src="img/03-3-submitted.png" alt="ส่งขออนุมัติแล้ว" loading="lazy"><figcaption>ภาพ: ส่งขออนุมัติแล้ว (ฐานข้อมูลสาธิต — ค่าตัวอย่าง)</figcaption></figure>
 <h2>สิ่งที่ควรตรวจในเดโม</h2>
 <table><tr><th>พนักงาน</th><th>ควรเห็น</th></tr>
 <tr><td>DEMO-003</td><td>ลาพักร้อน (ได้ค่าจ้าง) + หักลาไม่รับค่าจ้าง และมีภาษีหัก ณ ที่จ่าย</td></tr>
@@ -69,6 +73,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 
 <nav class="pager"><a href="02-prepare.html">← 2. สร้างรอบและเตรียมข้อมูล</a><a href="04-approve-l1.html">4. อนุมัติรอบเงินเดือน (ขั้นเดียว) →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>

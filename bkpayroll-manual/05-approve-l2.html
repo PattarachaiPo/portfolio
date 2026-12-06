@@ -32,13 +32,14 @@ nav.pager a{color:var(--accent);text-decoration:none}
 .flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
 .flow b{color:var(--muted)}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+figure{margin:14px 0 18px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figure.mobile img{max-width:300px}figcaption{color:var(--muted);font-size:.88rem;margin-top:4px}figure.callout{position:relative}figure.callout::after{content:"";position:absolute;border:3px solid #dc2626;border-radius:6px;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a href="index.html">คู่มือระบบเงินเดือน — บ้านคลองค้าไม้</a><span class="who">ฉบับสาธิต (ค่าตัวอย่าง)</span></div></header>
 <main class="wrap">
 <h1>5. การอนุมัติขั้นเดียว และการใช้งานด้วย 2 คน</h1>
-<p><span class="who">ผู้ทำ: ทุกคน (อ่านประกอบ)</span></p>
+<p><span class="who">ผู้ทำ: ทุกคน (อ่านประกอบ) · ชุดบทบาทตรงกับ DEPLOYMENT §9a</span></p>
 
 <p>ทุกรายการที่ต้องอนุมัติ (รอบเงินเดือน เปิดรอบใหม่ ค่าพารามิเตอร์ ปฏิทิน นโยบายการลา/เบิกเงิน การเปลี่ยนเงินเดือน ฯลฯ) ใช้ <b>ขั้นเดียว</b> โดยผู้อนุมัติคือผู้ที่เคยอนุมัติ <b>ขั้นสุดท้าย</b> (ส่วนใหญ่คือเจ้าของกิจการ)</p>
 <h2>ใช้งานด้วย 2 คน</h2>
@@ -47,10 +48,10 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);marg
 <tr><td>B — ผู้อนุมัติ</td><td>อนุมัติทุกรายการ ยืนยันการจ่าย</td><td>เจ้าของกิจการ, ผู้จัดการการเงิน, ผู้จัดการฝ่ายบุคคล, เจ้าหน้าที่เงินเดือน, เจ้าหน้าที่บุคคลและเงินเดือน, พนักงาน, หัวหน้างานของ A</td></tr>
 </table>
 <div class="warn">กติกาที่ยังอยู่: ผู้สร้างอนุมัติรายการของตัวเองไม่ได้ · ผู้บันทึกการจ่ายยืนยันการจ่ายเองไม่ได้ · เปิดรอบเงินเดือนใหม่และค่าพารามิเตอร์ต้องเป็นเจ้าของอนุมัติเอง (มอบแทนไม่ได้)</div>
-<div class="note"><b>ข้อจำกัดเมื่อมี 2 คน:</b> การเบิกเงินล่วงหน้า ล.ย.01 และรายการปรับปรุงงวด <b>ของ B เอง</b> ไม่มีใครอนุมัติได้ — ต้องมีผู้ใช้คนที่ 3 · การลาและ OT ของ B ให้ A อนุมัติในฐานะหัวหน้างาน</div>
+<div class="note"><b>ข้อจำกัดเมื่อมี 2 คน:</b> การเบิกเงินล่วงหน้า ล.ย.01 และรายการปรับปรุงงวด <b>ของ B เอง</b> ไม่มีใครอนุมัติได้ — ต้องมีผู้ใช้คนที่ 3 (ตรงกับ <a href="10-faq.html">คำถามที่พบบ่อย</a>) · การลาและ OT ของ B ให้ A อนุมัติในฐานะหัวหน้างาน</div>
 
 <nav class="pager"><a href="04-approve-l1.html">← 4. อนุมัติรอบเงินเดือน (ขั้นเดียว)</a><a href="06-record-payment.html">6. บันทึกการจ่าย →</a></nav>
 </main>
-<footer><div class="wrap">ฉบับ 2026-12-04 (rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029), UAT รุ่น uat5; rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง; rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ; rev 3 — คู่มือทดสอบ UAT; rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด) · อ้างอิง docs/USER-GUIDE.md · ภาพหน้าจอจะเพิ่มภายหลัง</div></footer>
+<footer><div class="wrap">ฉบับ 2026-12-06 · <b>rev 7</b> — รวมต้นฉบับเดียว (คู่มือใน repo + ฉบับเผยแพร่) · ภาพหน้าจอจากฐานข้อมูลสาธิต · ผู้ใช้ UAT คู่กับผู้ใช้เดโม · rev 6 — อนุมัติขั้นเดียว/ใช้งาน 2 คน (DEC-OPS-029) · rev 5 — ล.ย.01 บุตรบุญธรรม/รับรองบิดามารดา, ประเภทการจ้าง · rev 4 — ลาครึ่งวันรายประเภท/อายุงานขั้นต่ำ · rev 3 — คู่มือทดสอบ UAT · rev 2 — OT, ล.ย.01, ปรับปรุงงวด, วันจ่ายตรงวันหยุด · อ้างอิง docs/USER-GUIDE.md</div></footer>
 </body>
 </html>
