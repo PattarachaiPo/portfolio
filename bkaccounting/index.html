@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bkaccounting (bkpayroll Phase 2): แนวคิดเชื่อมระบบบัญชี (bkaccounting), SSO และผู้ช่วยแบบ Workbench</title>
+<style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#ffffff;--soft:#f5f7fa;--accent:#1d4ed8;--warn:#9a3412;--warnbg:#fff7ed;--ok:#166534;--okbg:#f0fdf4}
+@media (prefers-color-scheme:dark){:root{--ink:#e5e7eb;--muted:#9ca3af;--line:#374151;--bg:#111827;--soft:#1f2937;--accent:#93c5fd;--warn:#fdba74;--warnbg:#2a1a0e;--ok:#86efac;--okbg:#0f2417}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+header{border-bottom:1px solid var(--line);background:var(--soft)}
+.wrap{max-width:860px;margin:0 auto;padding:20px}
+header .wrap{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--accent);text-decoration:none}
+h1{font-size:1.6rem;line-height:1.3;margin:.2em 0 .4em}
+h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.who{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:.92rem;color:var(--muted)}
+ol.steps>li{margin:.35em 0}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:0 7px;font-size:.92em;white-space:nowrap}
+.menu{font-weight:600}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.ok{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+nav.pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+nav.pager a{color:var(--accent);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--soft);font-size:.9rem}
+.flow b{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:30px}
+blockquote.note{margin:14px 0;border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto;font-size:.8rem;line-height:1.35}
+pre code{background:none;padding:0;font-family:Menlo,Consolas,"Courier New",monospace}
+h3{font-size:1.02rem;margin:1.3em 0 .4em}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+li>ul,li>ol{margin:.2em 0}
+.wrap{max-width:960px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span>bkaccounting — แนวคิด Phase 2</span><a href="../bkpayroll-manual/index.html">คู่มือ bkpayroll →</a></div></header>
+<main class="wrap">
+<h1>bkaccounting (bkpayroll Phase 2): แนวคิดเชื่อมระบบบัญชี (bkaccounting), SSO และผู้ช่วยแบบ Workbench</h1>
+<p><strong>ฉบับร่างแนวคิด</strong> · 2026-12-05 · จัดทำร่วมกับ Claude</p>
+<blockquote class="note">
+<p>เอกสารนี้เป็นแนวคิดให้เจ้าของกิจการพิจารณา ยังไม่ใช่ scope ที่อนุมัติ</p>
+<ul>
+<li>งานทั้งหมดเป็น <strong>scope ใหม่</strong> ต่อจาก bkpayroll Phase 1 และต้องให้เจ้าของกิจการอนุมัติก่อนเริ่ม</li>
+<li>เจ้าของยืนยันแล้ว (2026-12-06) ว่า bkaccounting เป็น <strong>ระบบใหม่ที่จะพัฒนาต่อ</strong> ยังไม่มีโค้ดหรือ repo</li>
+</ul>
+</blockquote>
+<hr />
+<h2>0. ข้อเสนอสั้น ๆ</h2>
+<ol>
+<li><strong>ลำดับงาน:</strong> ปิด Phase 1 (T-077 UAT ยอดเงิน, T-078 go-live) ก่อน แล้วค่อยเริ่มสร้าง Phase 2 ระหว่างนี้ทำได้เฉพาะงานออกแบบ</li>
+<li><strong>ขนาดของ "microservice":</strong> แยกเป็นบริการตามขอบเขตธุรกิจ แต่ติดตั้งรวมบนเครื่องเดียว ไม่แตกย่อยจนดูแลยาก เพราะผู้ใช้มีไม่กี่คน<ul>
+<li><strong>bkauth:</strong> SSO หรือ identity กลาง ใช้บัญชีเดียวเข้าทุกระบบ</li>
+<li><strong>bkpayroll:</strong> ระบบเดิม</li>
+<li><strong>bkaccounting:</strong> ระบบใหม่ สำหรับค่าใช้จ่าย, bank statement, รายการบัญชี และชุดเอกสารส่งสำนักงานบัญชี</li>
+<li><strong>bkassistant:</strong> Workbench และผู้ช่วย AI</li>
+</ul>
+</li>
+<li><strong>การเชื่อมระบบ:</strong> เชื่อมด้วย event ที่ "ปิดแล้วเท่านั้น" เช่น ปิดงวดเงินเดือน หรือยืนยันการจ่ายแล้ว ผ่าน outbox ที่ส่งซ้ำได้โดยไม่เกิดรายการซ้ำ ไม่ให้ระบบอ่าน DB ของกันและกันโดยตรง</li>
+<li><strong>ขอบเขตของผู้ช่วย AI:</strong> <strong>เสนอได้ แต่ไม่มีสิทธิ์อนุมัติ</strong> ทุกข้อเสนอต้องผ่าน approval engine เดิม (four-eyes, owner-only) และบันทึก audit ทุกครั้ง</li>
+</ol>
+<hr />
+<h2>1. ภาพรวมสถาปัตยกรรม</h2>
+<pre><code>                       Browser (one account / Single Sign-On)
+                                      |
+                              +-------v-------+   OIDC login   +-------------+
+                              |    Gateway    |&lt;--------------&gt;|   bkauth    |
+                              | (Caddy/nginx) |                |  identity   |
+                              +---+-----+-----+                | (Keycloak / |
+                                  |     |      \               |  light OIDC)|
+              +-------------------+     |       +-----------+  +-------------+
+              |                         |                   |
+      +-------v-------+        +--------v------+     +------v--------+
+      |   bkpayroll   | outbox | bkaccounting  |     |  bkassistant  |
+      |  (CI3 / PHP)  |-------&gt;|    (new)      |     | Workbench + AI|
+      +---------------+        +---------------+     +---------------+
+              ^                        ^                     |
+              +------------------------+---------------------+
+                read-only API  /  proposals via the approval engine
+
+  One DB per system (bkpayroll_*, bkacct_*, bkassist_*) - may share one MySQL server
+</code></pre>
+<p><strong>หลักการ:</strong></p>
+<ul>
+<li><strong>ข้อมูลแยกตามระบบ:</strong> แต่ละระบบเป็นเจ้าของ DB ของตัวเอง อีกระบบได้ข้อมูลผ่าน API หรือ event เท่านั้น</li>
+<li><strong>แยกเรื่องสิทธิ์:</strong> SSO ดูแลแค่ "คุณคือใคร" ส่วน "ทำอะไรได้" ยังอยู่ในแต่ละระบบ เพราะ RBAC, four-eyes และ owner-only ของ bkpayroll ผูกกับกฎธุรกิจ (DEC-OPS-011, T-063)</li>
+<li><strong>การติดตั้ง:</strong> ยังรองรับทั้ง Mac (MAMP) และ Windows (WAMP) ตาม DEC-OPS-031 แต่ต้องเพิ่ม gateway และ bkauth ด้วย</li>
+</ul>
+<hr />
+<h2>2. SSO: ใช้บัญชีเดียวเข้าทุกระบบ</h2>
+<table>
+<thead>
+<tr>
+<th>ทางเลือก</th>
+<th>ข้อดี</th>
+<th>ข้อเสีย</th>
+<th>แนะนำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Keycloak</strong> (Docker)</td>
+<td>มาตรฐาน OIDC ครบ (MFA, lockout, password policy) และทีมคุ้นเคยจากงาน GISX</td>
+<td>Java กินหน่วยความจำราว 1 GB และต้องมี Docker บน Windows/Mac ของสำนักงาน</td>
+<td>✅ เลือกข้อนี้ถ้ายอมรับ Docker ได้</td>
+</tr>
+<tr>
+<td><strong>B. bkauth เขียนเอง</strong> (PHP, league/oauth2-server) โดยย้ายระบบ login เดิมของ bkpayroll ออกมา</td>
+<td>เบาและใช้ stack เดียวกับระบบเดิม</td>
+<td>ต้องดูแลโค้ดด้านความปลอดภัยเองทั้งหมด (token, key rotation)</td>
+<td>ใช้เมื่อติดตั้ง Docker ไม่ได้</td>
+</tr>
+<tr>
+<td>C. ใช้ session หรือ cookie ร่วมกันใน domain เดียว</td>
+<td>ง่ายที่สุด</td>
+<td>ไม่ใช่ SSO จริง และผูกระบบไว้ด้วยกัน</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>สิ่งที่ต้องย้ายจาก bkpayroll:</strong></p>
+<ul>
+<li>login, lockout, เปลี่ยนรหัสผ่าน, first admin</li>
+<li>บัญชีผู้ใช้ทั้งหมดย้ายไป bkauth โดยใช้ subject id เดิม</li>
+<li>bkpayroll เก็บ mapping จาก <code>users</code> ไปยัง <code>sub</code> และยังเก็บ roles และสิทธิ์ทางธุรกิจไว้เอง</li>
+</ul>
+<p><strong>ความเสี่ยง:</strong></p>
+<ul>
+<li>ต้องเขียน test T-012/T-013 (auth, RBAC) และ lockout ใหม่ทั้งหมด</li>
+<li>งาน SSO ควรเป็นงานแรกของ Phase 2 และต้องรัน FULL regression</li>
+</ul>
+<blockquote class="note">
+<p>ระวังคำว่า "SSO" ซึ่งในระบบเงินเดือนหมายถึงประกันสังคมด้วย ในเอกสาร Phase 2 ควรใช้คำว่า <strong>"Single Sign-On"</strong> หรือ <strong>"บัญชีเดียว"</strong> เพื่อไม่ให้สับสน</p>
+</blockquote>
+<hr />
+<h2>3. bkpayroll → bkaccounting: เชื่อมรายการบัญชีเงินเดือน</h2>
+<h3>3.1 Event ที่ส่งออก (outbox ใน bkpayroll)</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>เกิดเมื่อ</th>
+<th>bkaccounting ทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>payroll.run.finalized</code></td>
+<td>เจ้าของอนุมัติรอบเงินเดือน</td>
+<td>ตั้งค้างจ่าย: <strong>Dr</strong> เงินเดือน/ค่าแรง, OT, เงินสมทบประกันสังคมส่วนนายจ้าง · <strong>Cr</strong> เงินเดือนค้างจ่าย, ภาษีหัก ณ ที่จ่ายค้างจ่าย (ภ.ง.ด.1), ประกันสังคมค้างจ่าย (ทั้งส่วนลูกจ้างและนายจ้าง), ลูกหนี้เงินเบิกล่วงหน้า</td>
+</tr>
+<tr>
+<td><code>payroll.payment.verified</code></td>
+<td>ฝ่ายการเงินยืนยันการจ่าย</td>
+<td><strong>Dr</strong> เงินเดือนค้างจ่าย · <strong>Cr</strong> เงินฝากธนาคาร แล้วรอจับคู่กับ statement</td>
+</tr>
+<tr>
+<td><code>payroll.run.closed</code></td>
+<td>ปิดงวด</td>
+<td>ล็อกรายการของงวดนั้น</td>
+</tr>
+<tr>
+<td><code>payroll.run.reopened</code></td>
+<td>เจ้าของอนุมัติเปิดงวดใหม่</td>
+<td>สร้าง <strong>รายการกลับ (reversal)</strong> ห้ามแก้รายการเดิม</td>
+</tr>
+</tbody>
+</table>
+<p><strong>กติกาการส่ง event:</strong></p>
+<ul>
+<li>ส่ง event หลัง commit แล้วเท่านั้น</li>
+<li>ใส่ idempotency key = <code>run_id + version + event</code></li>
+<li>ส่งเป็นตัวเลขทศนิยมแบบ string ห้ามใช้ float</li>
+<li>ไม่ส่งข้อมูลส่วนบุคคลเกินจำเป็น ระดับบัญชีใช้ยอดรวม ส่วนรายคนอยู่ในเอกสารแนบ</li>
+</ul>
+<h3>3.2 ผังบัญชีและการ map</h3>
+<ul>
+<li><strong>ผังบัญชีเป็นของ bkaccounting:</strong> มีตาราง map จาก payroll component (BASE, OT, SSO_EE, SSO_ER, WHT, ADVANCE…) ไปยังรหัสบัญชี</li>
+<li><strong>การแก้ mapping:</strong> ต้องผ่าน approval โดยใช้แนวเดียวกับ config proposal ของ bkpayroll</li>
+<li><strong>รหัสบัญชีจริง:</strong> ต้องได้จากเจ้าของกิจการหรือสำนักงานบัญชี ห้ามคิดขึ้นเอง ระหว่างรอให้ใช้ค่า MOCK ตามแนวทาง DEC-PAY-019</li>
+</ul>
+<hr />
+<h2>4. สรุปค่าใช้จ่าย (Expense summary)</h2>
+<ul>
+<li><strong>แหล่งข้อมูล:</strong><ul>
+<li>เงินเดือนจาก event ในข้อ 3</li>
+<li>ค่าใช้จ่ายอื่นที่บันทึกใน bkaccounting เช่น บิล, ใบเสร็จ, ค่าน้ำค่าไฟ, ค่าวัตถุดิบ แนบรูปหรือ PDF ได้</li>
+</ul>
+</li>
+<li><strong>รายงาน:</strong><ul>
+<li>รายเดือน: เทียบกับเดือนก่อนและเดือนเดียวกันของปีก่อน</li>
+<li>แยกตามหมวด เช่น เงินเดือน, OT, ประกันสังคมนายจ้าง, ค่าใช้จ่ายดำเนินงาน</li>
+<li>แยกตามแผนกหรือประเภทการจ้าง</li>
+<li>ต้นทุนแรงงานต่อหัว</li>
+</ul>
+</li>
+<li><strong>การยืนยันตัวเลข:</strong> ยอดรวมต้อง reconcile ได้ คือยอดเงินเดือนในรายงานต้องเท่ากับยอดรวมของรอบที่ปิดแล้ว และต้องมี test คุมเหมือน T-039</li>
+</ul>
+<hr />
+<h2>5. Bank statement และการกระทบยอด</h2>
+<ol>
+<li><strong>นำเข้า statement:</strong><ul>
+<li>เริ่มจากไฟล์ CSV หรือ Excel ที่ธนาคารให้ดาวน์โหลด</li>
+<li>ทำ parser แยกตามธนาคาร โดยเจ้าของต้องบอกว่าใช้ธนาคารไหน</li>
+<li>PDF ทำทีหลัง เพราะอ่านได้ไม่แน่นอน</li>
+<li>ยังไม่เชื่อม API ธนาคาร (มีค่าใช้จ่าย, ต้องทำสัญญา และต้องเก็บ credential)</li>
+</ul>
+</li>
+<li><strong>กันข้อมูลซ้ำ:</strong> ใช้ hash ของไฟล์และ hash ของแต่ละบรรทัด ถ้านำเข้าซ้ำต้องไม่เกิดรายการซ้ำ</li>
+<li><strong>จับคู่อัตโนมัติ:</strong><ul>
+<li>จ่ายเงินเดือน: ยอดและวันที่ตรงกับรายการ verified</li>
+<li>ค่าใช้จ่าย: ยอดตรงในช่วง ±N วัน</li>
+<li><strong>คนยืนยันทุกคู่</strong> ระบบแค่เสนอ</li>
+</ul>
+</li>
+<li><strong>คิวรายการที่ยังไม่จับคู่:</strong> มอบหมายคนตามได้ และผู้ช่วย AI เสนอคู่พร้อมเหตุผลได้ (ข้อ 7)</li>
+<li><strong>รายงานกระทบยอดรายเดือน:</strong> ยอดยกมา, รายการเข้า-ออก, ยอดคงเหลือตาม statement เทียบกับยอดตามบัญชี และแสดงผลต่าง</li>
+<li><strong>ต่อยอด:</strong> สร้างไฟล์โอนเงินเดือน (bulk payroll) ตามรูปแบบของธนาคารที่ใช้ ต้องผ่าน four-eyes ก่อน export และไม่มีการโอนเงินจากระบบ</li>
+</ol>
+<hr />
+<h2>6. ชุดเอกสารส่งสำนักงานบัญชี (Month-end pack)</h2>
+<p>ทำเป็น checklist ต่อเดือน แต่ละรายการมีสถานะ: ครบ / ขาด / ไม่เกี่ยวข้อง แล้วรวมเป็นไฟล์ zip พร้อมสารบัญ</p>
+<table>
+<thead>
+<tr>
+<th>หมวด</th>
+<th>เอกสาร</th>
+<th>มาจาก</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>เงินเดือน</td>
+<td>ทะเบียนเงินเดือน (payroll register) และสรุปรายรับ-รายหักรายคน</td>
+<td>bkpayroll</td>
+</tr>
+<tr>
+<td>ภาษี</td>
+<td>ข้อมูล ภ.ง.ด.1 รายเดือน · ภ.ง.ด.1ก และ 50 ทวิ รายปี</td>
+<td>bkpayroll</td>
+</tr>
+<tr>
+<td>ประกันสังคม</td>
+<td>ข้อมูล สปส.1-10 (เงินสมทบรายเดือน)</td>
+<td>bkpayroll</td>
+</tr>
+<tr>
+<td>ธนาคาร</td>
+<td>statement ของเดือน และรายงานกระทบยอด</td>
+<td>bkaccounting</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่าย</td>
+<td>ใบเสร็จ, ใบกำกับภาษีซื้อ (ถ้าจดทะเบียน VAT ใช้ทำ ภ.พ.30) และ ภ.ง.ด.3/53 สำหรับค่าบริการที่หัก ณ ที่จ่าย</td>
+<td>bkaccounting</td>
+</tr>
+<tr>
+<td>บัญชี</td>
+<td>รายการบัญชี (journal) export เป็น Excel และงบทดลอง ถ้า bkaccounting ทำ GL</td>
+<td>bkaccounting</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>รูปแบบไฟล์ภาษีและประกันสังคม:</strong> ต้องตรงกับรูปแบบ e-filing ของกรมสรรพากรและสำนักงานประกันสังคม <strong>อ้างอิงจากแหล่งทางการเท่านั้น</strong> ตามกติกาเดิมเรื่องค่าตามกฎหมาย</li>
+<li><strong>ช่องทางส่ง:</strong> อีเมล, Google Drive หรือ LINE ให้เจ้าของเลือก ไฟล์ต้องเข้ารหัสหรือตั้งรหัสผ่าน เพราะมีข้อมูลเงินเดือนรายคน (PDPA)</li>
+</ul>
+<hr />
+<h2>7. ผู้ช่วยแบบ Workbench (bkassistant)</h2>
+<p>ดัดแปลงจาก Workbench ของงาน GISX migration ซึ่งมีหลักดังนี้:</p>
+<ul>
+<li>ทุกเรื่องเป็น <strong>item</strong> ที่มี type, module, status และ history</li>
+<li>ผู้ช่วยมา <strong>investigate</strong> แต่ละ item จากแหล่งความรู้ แล้วเขียนผลกลับลง item</li>
+<li>แจ้งเตือนเข้ามือถือ</li>
+<li>ถ้า history บอกว่าทำ item นั้นแล้ว จะไม่ทำซ้ำ</li>
+</ul>
+<h3>7.1 ประเภท item</h3>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>ตัวอย่าง</th>
+<th>ผู้ช่วยทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question</code></td>
+<td>"ทำไมสุทธิของ UAT-004 เดือนนี้ลดลง 800 บาท"</td>
+<td>อ่าน trace การคำนวณ, ใบลา/ขาด/OT และ DEC ที่เกี่ยวข้อง แล้วตอบพร้อมแหล่งอ้างอิง</td>
+</tr>
+<tr>
+<td><code>month-end</code></td>
+<td>"ปิดเดือน พ.ย. 2569"</td>
+<td>สร้าง checklist ตามข้อ 6, ตามว่าเอกสารไหนยังขาด และร่างอีเมลถึงสำนักงานบัญชี</td>
+</tr>
+<tr>
+<td><code>reconcile</code></td>
+<td>statement 12 บรรทัดที่ยังไม่จับคู่</td>
+<td>เสนอคู่พร้อมเหตุผลและระดับความมั่นใจ ให้คนกดยืนยัน</td>
+</tr>
+<tr>
+<td><code>anomaly</code></td>
+<td>OT เดือนนี้สูงกว่าค่าเฉลี่ย 3 เท่า หรือพบการจ่ายซ้ำ</td>
+<td>ตรวจตามกฎที่ตั้งไว้แล้วเปิด item ให้คนดู</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>"ลาคลอดตอนนี้ได้กี่วัน"</td>
+<td>ตอบจาก config ที่อนุมัติแล้ว ถ้าเป็นเรื่องกฎหมายต้องอ้างแหล่งทางการ</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>"เพิ่มพนักงานใหม่ 2 คน"</td>
+<td>เตรียมแบบฟอร์มร่าง (proposal) ให้ HR ตรวจและส่งอนุมัติตาม flow เดิม</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 กติกาความปลอดภัย (ต้องมีทั้งหมด)</h3>
+<ol>
+<li><strong>อ่านอย่างเดียวเป็นค่าเริ่มต้น:</strong> ผู้ช่วยสร้างได้แค่ "ร่าง" หรือ "ข้อเสนอ" ทุกการเปลี่ยนแปลงต้องผ่าน approval engine เดิม</li>
+<li><strong>อนุมัติไม่ได้ทุกกรณี:</strong> ผู้ช่วยไม่เคยเป็นผู้อนุมัติ และกฎคนละคน (four-eyes) นับผู้ช่วยเป็นตัวแทนของคนที่สั่ง</li>
+<li><strong>บันทึก audit ทุกครั้ง:</strong> actor = <code>assistant on behalf of &lt;user&gt;</code> พร้อมสิ่งที่อ่านและสิ่งที่เสนอ</li>
+<li><strong>จำกัดสิทธิ์ตามผู้ใช้:</strong> ผู้ช่วยเห็นข้อมูลได้เท่าที่ผู้ใช้คนนั้นเห็น เช่น SYSTEM_ADMIN ไม่เห็นเงินเดือน</li>
+<li><strong>ข้อมูลส่วนบุคคล (PDPA):</strong> ส่งให้โมเดล AI เฉพาะ field ที่จำเป็น และ mask เลขบัตรประชาชนกับเลขบัญชี<ul>
+<li>การส่งข้อมูลเงินเดือนไปยังบริการ AI ภายนอก <strong>ต้องได้รับความยินยอมหรือการตัดสินใจจากเจ้าของ</strong> และระบุไว้ในนโยบายความเป็นส่วนตัวของพนักงาน</li>
+</ul>
+</li>
+<li><strong>ตอบพร้อมแหล่งอ้างอิงทุกครั้ง:</strong> ถ้าหาไม่เจอให้ตอบว่า "ไม่ทราบ" ห้ามเดา โดยเฉพาะตัวเลขเงินและข้อกฎหมาย</li>
+<li><strong>แจ้งเตือน:</strong> ส่ง push เข้ามือถือ เช่น ntfy หรือ LINE Notify ทดแทน และสรุปรายวันให้เจ้าของกิจการ</li>
+</ol>
+<h3>7.3 เทคนิค</h3>
+<ul>
+<li><strong>UI:</strong> ฝังหน้า Workbench ในแต่ละระบบ เช่นปุ่ม "ถามผู้ช่วย" ที่ส่งบริบทของหน้าปัจจุบันไปด้วย และมีหน้ารวม item อีกหน้า</li>
+<li><strong>Backend:</strong><ul>
+<li>คิว item และ worker ที่เรียก Claude ผ่าน Claude API</li>
+<li>เครื่องมือ (tool use) ที่ผู้ช่วยใช้ได้คือ API แบบอ่านอย่างเดียวของ bkpayroll/bkaccounting และ API "สร้างข้อเสนอ"</li>
+<li>เลือกรุ่นโมเดลตอนออกแบบรายละเอียด ใช้รุ่นเล็กกับงานประจำ และรุ่นใหญ่กับงานวิเคราะห์</li>
+</ul>
+</li>
+<li><strong>ความรู้:</strong> ใช้ DECISIONS.md, USER-GUIDE, spec และ config ที่อนุมัติแล้ว เป็นแนวเดียวกับ vault ของ GISX ที่ยึดหลัก "sync, don't invent"</li>
+<li><strong>ค่าใช้จ่าย:</strong> จำกัดงบรายเดือน และแสดงค่าใช้จ่ายต่อ item</li>
+</ul>
+<hr />
+<h2>8. ลำดับงานที่เสนอ</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>งาน</th>
+<th>เงื่อนไขก่อนเริ่ม</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0</td>
+<td>ออกแบบ: ขอบเขตระบบ, สัญญา API และ event, ผังบัญชี และเลือก SSO (A หรือ B)</td>
+<td>Phase 1 go-live (T-077, T-078) ระหว่างนี้ออกแบบได้</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>bkauth และย้าย login ของ bkpayroll + gateway</td>
+<td>ตัดสินใจเรื่อง Docker และ hosting</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>bkaccounting core: ผังบัญชี, mapping, รับ event เงินเดือน, ค่าใช้จ่าย และสรุปค่าใช้จ่าย</td>
+<td>ผังบัญชีจริงจากสำนักงานบัญชี</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Bank statement: นำเข้า, จับคู่ และรายงานกระทบยอด</td>
+<td>ธนาคารที่ใช้และตัวอย่างไฟล์ statement</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>ชุดเอกสารส่งสำนักงานบัญชี และไฟล์ ภ.ง.ด.1/สปส.1-10</td>
+<td>รูปแบบทางการ และความต้องการของสำนักงานบัญชี</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>bkassistant: question, month-end และ reconcile ก่อน แล้วค่อยเพิ่ม anomaly และ task</td>
+<td>การตัดสินใจเรื่อง PDPA และงบ AI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ขนาดงานโดยประมาณ:</strong> ใช้มาตรฐานเดียวกับ Phase 1 (1 point ≈ 1.5–2 วันคน)</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0</td>
+<td>10–15</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>20–30</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>40–60</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>25–35</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>30–45</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>35–50</td>
+</tr>
+<tr>
+<td><strong>รวม</strong></td>
+<td><strong>160–235</strong> (ราวครึ่งหนึ่งของ Phase 1)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. คำถามที่ต้องให้เจ้าของตอบก่อนเริ่ม</h2>
+<ol>
+<li>ยังให้ใช้งานบนเครื่อง Mac (หรือเครื่อง Windows) เครื่องเดียวต่อไป หรือต้องเข้าจากมือถือหรือเครื่องอื่นได้ (ข้อนี้กระทบ SSO, gateway และ hosting)</li>
+<li>ติดตั้ง Docker ได้ไหม (ข้อนี้ตัดสินว่าใช้ SSO ทางเลือก A หรือ B)</li>
+<li>ใช้ธนาคารไหน และใช้กี่บัญชี</li>
+<li>จดทะเบียน VAT หรือไม่ และสำนักงานบัญชีต้องการเอกสารรูปแบบไหน ส่งทางไหน ทุกวันที่เท่าไร</li>
+<li>bkaccounting ต้องทำบัญชีแยกประเภท (GL) เต็มรูปแบบ หรือแค่ส่งข้อมูลให้สำนักงานบัญชีทำต่อ</li>
+<li>ยอมให้ส่งข้อมูลเงินเดือน (แบบ mask) ไปยังบริการ AI ภายนอกได้ไหม และงบต่อเดือนเท่าไร</li>
+<li>ผังบัญชีปัจจุบันของบริษัท ขอจากสำนักงานบัญชี</li>
+</ol>
+</main>
+<footer><div class="wrap">ฉบับร่างแนวคิด 2026-12-05 · ยังไม่ใช่ scope ที่อนุมัติ</div></footer>
+</body>
+</html>
